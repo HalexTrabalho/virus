@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segurança Digital: Malware vs Vírus</title>
+    <style>
+        :root {
+            --primary-color: #00ff41; /* Hacker Green */
+            --secondary-color: #ff0055; /* Alert Red */
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-color: #e6edf3;
+            --accent-blue: #58a6ff;
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f2e18 0%, #1a0f1f 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px var(--secondary-color);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--accent-blue);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Cards Layout */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid #30363d;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-color: var(--accent-blue);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .card h3 {
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .definition-box {
+            background: rgba(88, 166, 255, 0.1);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+
+        /* Difference Section */
+        .comparison {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .comparison-item {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(145deg, #1f242d, #161b22);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--primary-color);
+        }
+
+        .comparison-item.virus {
+            border-color: var(--secondary-color);
+        }
+
+        /* Protection Grid Layout (Novo Layout) */
+        .protection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .protection-card {
+            background: rgba(0, 255, 65, 0.05);
+            border: 1px solid var(--primary-color);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .protection-card:hover {
+            background: rgba(0, 255, 65, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+        }
+
+        .protection-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: #0d1117;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+        }
+
+        .protection-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background-color: var(--card-bg);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--accent-blue);
+        }
+
+        .question-block {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 0.8rem;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .options label:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+            accent-color: var(--primary-color);
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: #000;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            width: 100%;
+            max-width: 300px;
+            display: block;
+            margin: 2rem auto 0;
+        }
+
+        .btn:hover:not(:disabled) {
+            background-color: #00cc33;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .btn:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .result-box {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: none;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .correct {
+            color: #00ff41;
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid #00ff41;
+        }
+
+        .incorrect {
+            color: #ff0055;
+            background: rgba(255, 0, 85, 0.1);
+            border: 1px solid #ff0055;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .comparison { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Malware vs Vírus</h1>
+        <p>Entenda as ameaças invisíveis, como elas operam e proteja seus dados digitais.</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Intro Section -->
+        <section id="intro">
+            <h2>A Diferença Fundamental</h2>
+            <div class="comparison">
+                <div class="comparison-item">
+                    <h3>🦠 Malware</h3>
+                    <p><strong>Malicious Software (Software Malicioso).</strong></p>
+                    <p>É o termo "guarda-chuva" que engloba <strong>qualquer</strong> programa criado para causar dano, roubar dados ou invadir sistemas. Todo vírus é um malware, mas nem todo malware é um vírus.</p>
+                </div>
+                <div class="comparison-item virus">
+                    <h3>🧬 Vírus</h3>
+                    <p><strong>Um tipo específico de Malware.</strong></p>
+                    <p>Caracteriza-se pela necessidade de um hospedeiro (anexa-se a arquivos legítimos) e ação humana (clicar, abrir) para ser executado. Ele se autorreplica inserindo seu código em outros programas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Content Section (Detailed) -->
+        <section id="catalogo">
+            <h2>O Zoológico das Ameaças Digitais</h2>
+            <p style="margin-bottom: 2rem; color: #aaa;">Baseado em análise técnica detalhada (Fonte: Vídeo de referência).</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Worm (Verme)</h3>
+                    <p>Diferente do vírus, o Worm <strong>não precisa de ação humana</strong>. Ele se espalha automaticamente explorando falhas de redes ou via pen drives. Pode deixar a internet lenta e consumir recursos massivos.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Ransomware</h3>
+                    <p>O sequestrador digital. Ele <strong>criptografa</strong> todos os seus arquivos e exige um pagamento (resgate) para devolver o acesso. Frequentemente ataca empresas e hospitais.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Trojan (Cavalo de Troia)</h3>
+                    <p>Disfarça-se de algo legítimo (como um jogo pirata). Não se replica sozinho, depende da engenharia social. Ao ser instalado, abre as portas para o invasor.</p>
+                </div>
+
+                <div class="card">
+                    <h3>RAT (Remote Access Trojan)</h3>
+                    <p>Um tipo perigoso de Trojan que dá <strong>controle total</strong> da máquina ao hacker: acesso à tela, webcam, microfone e arquivos em tempo real.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Cryptojacker</h3>
+                    <p>Sequestra o poder de processamento do seu PC para <strong>minerar criptomoedas</strong> para o criminoso. Sintomas: PC lento, superaquecimento e ventoinhas barulhentas.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Keylogger</h3>
+                    <p>O espião silencioso. Registra <strong>tudo o que você digita</strong> no teclado, visando capturar senhas bancárias e credenciais de login.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Logic Bomb</h3>
+                    <p>Fica "dormindo" no sistema até que uma condição (data ou evento) a ative. Comum em ataques internos (insiders) para apagar dados por vingança.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Malvertising</h3>
+                    <p>Anúncios maliciosos em sites legítimos. Ex: Banners falsos de "Seu PC está infectado" que levam a sites que instalam malware real.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Wiper</h3>
+                    <p>Pura destruição. Seu único objetivo é <strong>apagar permanentemente</strong> dados ou inutilizar o sistema operacional, sem pedir resgate.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Adware</h3>
+                    <p>Enche a tela de propagandas (pop-ups) irritantes. Torna o uso do PC insuportável e lento.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Spyware</h3>
+                    <p>Monitora hábitos de navegação e coleta dados pessoais para venda, sem necessariamente controlar a máquina inteira como um RAT.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Rootkit</h3>
+                    <p>Esconde-se profundamente no núcleo (Kernel) do sistema operacional. Dá privilégios totais e é extremamente difícil de remover, muitas vezes exigindo formatação.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Fileless Malware</h3>
+                    <p>Vive apenas na memória RAM. Não deixa arquivos no disco rígido, dificultando a detecção por antivírus tradicionais. Desaparece ao reiniciar (mas pode ter mecanismos de persistência).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Protection Section -->
+        <section id="protecao">
+            <h2>Como se Proteger</h2>
+            <p style="margin-bottom: 1.5rem; text-align: center;">Adote uma estratégia de defesa em profundidade (Layered Defense).</p>
+            
+            <div class="protection-grid">
+                
+                <div class="protection-card">
+                    <div class="protection-icon">🔄</div>
+                    <h3>Atualizações</h3>
+                    <p>Mantenha o sistema e softwares sempre atualizados para fechar brechas que Worms e Exploits utilizam.</p>
+                </div>
+
+                <div class="protection-card">
+                    <div class="protection-icon">🛡️</div>
+                    <h3>Antivírus</h3>
+                    <p>Use uma solução de segurança robusta e ativa (EDR/XDR). O Windows Defender é bom, mas complemente com boas práticas.</p>
+                </div>
+
+                <div class="protection-card">
+                    <div class="protection-icon">📧</div>
+                    <h3>Zero Trust</h3>
+                    <p>Desconfie de tudo. Não abra anexos não solicitados e evite clicar em links suspeitos, mesmo de conhecidos.</p>
+                </div>
+
+                <div class="protection-card">
+                    <div class="protection-icon">💾</div>
+                    <h3>Backups Offline</h3>
+                    <p>A única defesa garantida contra Ransomware é ter cópias dos seus dados desconectadas da rede.</p>
+                </div>
+
+                <div class="protection-card">
+                    <div class="protection-icon">🔐</div>
+                    <h3>2FA / MFA</h3>
+                    <p>Ative a Autenticação de Dois Fatores. Se um Keylogger roubar sua senha, o invasor ainda precisará do seu código.</p>
+                </div>
+
+                <div class="protection-card">
+                    <div class="protection-icon">🏴‍☠️</div>
+                    <h3>Evite Pirataria</h3>
+                    <p>Softwares "crackeados" e jogos piratas são os principais vetores de transmissão de Trojans e Miners.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz-section">
+            <h2>Teste Seus Conhecimentos</h2>
+            <p>Responda às 10 perguntas abaixo. Atenção: A cada atualização da página, novas perguntas aparecerão!</p>
+            
+            <div class="quiz-container">
+                <form id="quiz-form">
+                    <div id="questions-container">
+                        <!-- Perguntas serão injetadas via JS -->
+                    </div>
+                    <button type="button" id="calc-btn" class="btn" onclick="calculateScore()">Calcular Nota</button>
+                </form>
+                
+                <div id="result" class="result-box"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Banco de dados de perguntas (Pool > 20 questões para permitir rotação)
+        const questionPool = [
+            {
+                q: "Qual a principal diferença entre um Vírus e um Worm?",
+                options: [
+                    "O Vírus criptografa dados, o Worm apaga.",
+                    "O Vírus precisa de ação humana para executar; o Worm se espalha sozinho pela rede.",
+                    "O Worm é um hardware, o Vírus é software.",
+                    "Não há diferença, são sinônimos."
+                ],
+                correct: 1
+            },
+            {
+                q: "O que o Ransomware faz com os dados da vítima?",
+                options: [
+                    "Copia e envia para o governo.",
+                    "Apaga permanentemente sem chance de recuperação.",
+                    "Criptografa e exige pagamento de resgate.",
+                    "Publica nas redes sociais."
+                ],
+                correct: 2
+            },
+            {
+                q: "Qual malware utiliza o processamento da sua máquina para gerar dinheiro para o hacker?",
+                options: [
+                    "Cryptojacker",
+                    "Ransomware",
+                    "Spyware",
+                    "Adware"
+                ],
+                correct: 0
+            },
+            {
+                q: "O que caracteriza um Cavalo de Troia (Trojan)?",
+                options: [
+                    "Ele se multiplica infinitamente.",
+                    "Disfarça-se de programa legítimo para enganar o usuário.",
+                    "Bloqueia o teclado fisicamente.",
+                    "Cria uma barreira de fogo (Firewall)."
+                ],
+                correct: 1
+            },
+            {
+                q: "Qual a função de um Keylogger?",
+                options: [
+                    "Gravar tudo o que é digitado no teclado.",
+                    "Gravar áudio do microfone.",
+                    "Bloquear o acesso a sites de bancos.",
+                    "Otimizar o registro do Windows."
+                ],
+                correct: 0
+            },
+            {
+                q: "O que é um 'Fileless Malware'?",
+                options: [
+                    "Um vírus que vem em disquetes.",
+                    "Um malware que opera apenas na memória RAM, sem salvar arquivos no disco.",
+                    "Um malware que apaga todos os arquivos.",
+                    "Um vírus que afeta apenas impressoras."
+                ],
+                correct: 1
+            },
+            {
+                q: "Qual malware é ativado por uma condição específica, como uma data?",
+                options: [
+                    "Time Virus",
+                    "Logic Bomb (Bomba Lógica)",
+                    "Calendar Worm",
+                    "Trigger Trojan"
+                ],
+                correct: 1
+            },
+            {
+                q: "O que é um Rootkit?",
+                options: [
+                    "Um kit para arrumar cabos de rede.",
+                    "Um malware que se esconde profundamente no sistema (Kernel) e dá privilégios totais.",
+                    "Um vírus que ataca apenas o diretório raiz (root).",
+                    "Um software de backup."
+                ],
+                correct: 1
+            },
+            {
+                q: "Qual a melhor defesa contra a perda de dados por Ransomware?",
+                options: [
+                    "Reiniciar o computador.",
+                    "Pagar o resgate imediatamente.",
+                    "Ter backups atualizados e offline.",
+                    "Usar o modo anônimo do navegador."
+                ],
+                correct: 2
+            },
+            {
+                q: "O que é um RAT (Remote Access Trojan)?",
+                options: [
+                    "Um vírus que desenha um rato na tela.",
+                    "Um trojan que permite controle remoto total da máquina pelo invasor.",
+                    "Um dispositivo físico para roubar mouse.",
+                    "Um programa que acelera o acesso remoto."
+                ],
+                correct: 1
+            },
+            {
+                q: "O que é Malvertising?",
+                options: [
+                    "Publicidade ruim.",
+                    "Uso de publicidade online para distribuir malware.",
+                    "Um vírus que bloqueia anúncios.",
+                    "Marketing de antivírus."
+                ],
+                correct: 1
+            },
+            {
+                q: "Qual o objetivo de um Wiper?",
+                options: [
+                    "Limpar o cache do navegador.",
+                    "Roubar senhas.",
+                    "Apagar dados permanentemente e causar destruição.",
+                    "Limpar vírus do computador."
+                ],
+                correct: 2
+            },
+            {
+                q: "Como um Botnet utiliza o computador infectado?",
+                options: [
+                    "Como parte de uma rede 'zumbi' para ataques coordenados (DDoS).",
+                    "Para armazenar fotos do hacker.",
+                    "Para melhorar a velocidade da internet da vítima.",
+                    "Para jogar xadrez online."
+                ],
+                correct: 0
+            },
+            {
+                q: "O que é Phishing?",
+                options: [
+                    "Um software de pescaria.",
+                    "Uma técnica de engenharia social para enganar usuários e obter dados sensíveis.",
+                    "Um vírus que infecta peixes digitais.",
+                    "Um tipo de firewall."
+                ],
+                correct: 1
+            },
+            {
+                q: "O que é um Hoax?",
+                options: [
+                    "Um vírus mortal.",
+                    "Um boato ou alerta falso sobre ameaças inexistentes.",
+                    "Um antivírus famoso.",
+                    "Um cabo de rede."
+                ],
+                correct: 1
+            },
+            {
+                q: "Qual malware exibe anúncios indesejados excessivamente?",
+                options: [
+                    "Adware",
+                    "Badware",
+                    "Popware",
+                    "Spamware"
+                ],
+                correct: 0
+            },
+            {
+                q: "O que é Spyware?",
+                options: [
+                    "Um software que espiona e coleta dados do usuário sem consentimento.",
+                    "Um óculos de espião.",
+                    "Um vírus que apaga a tela.",
+                    "Um programa de chat seguro."
+                ],
+                correct: 0
+            },
+            {
+                q: "Qual a função de um Exploit?",
+                options: [
+                    "Explodir o computador.",
+                    "Aproveitar vulnerabilidades de software para instalar malware.",
+                    "Explorar arquivos do Windows.",
+                    "Criar novas pastas."
+                ],
+                correct: 1
+            },
+            {
+                q: "O que é um RAM Scraper?",
+                options: [
+                    "Uma ferramenta de limpeza de memória.",
+                    "Malware que rouba dados temporários da memória RAM (comum em pontos de venda).",
+                    "Um vírus que arranha o disco rígido.",
+                    "Um hardware defeituoso."
+                ],
+                correct: 1
+            },
+            {
+                q: "Qual a regra de ouro para evitar infecções via e-mail?",
+                options: [
+                    "Abrir todos os anexos para verificar.",
+                    "Confiar em remetentes desconhecidos se o assunto for urgente.",
+                    "Não clicar em links ou anexos suspeitos, mesmo de conhecidos.",
+                    "Desligar o monitor ao ler e-mails."
+                ],
+                correct: 2
+            }
+        ];
+
+        // Lógica de Seleção de Perguntas
+        function selectQuestions() {
+            const totalQuestionsNeeded = 10;
+            const mandatoryNewCount = 4;
+            
+            // 1. Recuperar índices usados anteriormente
+            let lastIndices = JSON.parse(localStorage.getItem('quiz_last_indices')) || [];
+            let allIndices = questionPool.map((_, i) => i);
+            
+            // 2. Separar índices disponíveis (que não estavam na última vez)
+            let newAvailableIndices = allIndices.filter(i => !lastIndices.includes(i));
+            
+            // Se não houver novos suficientes (ex: primeira visita ou pool pequeno), reseta
+            if (newAvailableIndices.length < mandatoryNewCount) {
+                newAvailableIndices = allIndices;
+            }
+
+            // 3. Selecionar os 4 obrigatórios novos (embaralhar e pegar 4)
+            newAvailableIndices.sort(() => Math.random() - 0.5);
+            let selectedIndices = newAvailableIndices.slice(0, mandatoryNewCount);
+
+            // 4. Preencher o resto (6) com qualquer questão restante do pool (excluindo as já selecionadas agora)
+            let remainingPool = allIndices.filter(i => !selectedIndices.includes(i));
+            remainingPool.sort(() => Math.random() - 0.5);
+            
+            let extraIndices = remainingPool.slice(0, totalQuestionsNeeded - mandatoryNewCount);
+            
+            // 5. Combinar e embaralhar final
+            let finalIndices = selectedIndices.concat(extraIndices);
+            finalIndices.sort(() => Math.random() - 0.5);
+
+            // 6. Salvar no localStorage para a próxima vez
+            localStorage.setItem('quiz_last_indices', JSON.stringify(finalIndices));
+
+            return finalIndices.map(i => ({...questionPool[i], originalIndex: i})); // Retorna objetos de pergunta
+        }
+
+        let currentQuestions = [];
+
+        function renderQuiz() {
+            currentQuestions = selectQuestions();
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            currentQuestions.forEach((q, index) => {
+                let html = `
+                    <div class="question-block" id="q-block-${index}">
+                        <p class="question-text">${index + 1}. ${q.q}</p>
+                        <div class="options">
+                `;
+
+                q.options.forEach((opt, optIndex) => {
+                    html += `
+                        <label id="label-${index}-${optIndex}">
+                            <input type="radio" name="q${index}" value="${optIndex}">
+                            ${opt}
+                        </label>
+                    `;
+                });
+
+                html += `<div id="feedback-${index}" class="feedback"></div></div></div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function calculateScore() {
+            let score = 0;
+            const btn = document.getElementById('calc-btn');
+            
+            // Regra 2.d: Desativar botão após clique
+            btn.disabled = true;
+            btn.innerText = "Calculando...";
+
+            currentQuestions.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const feedbackDiv = document.getElementById(`feedback-${index}`);
+                const block = document.getElementById(`q-block-${index}`);
+
+                if (selected) {
+                    const answer = parseInt(selected.value);
+                    if (answer === q.correct) {
+                        score++;
+                        feedbackDiv.innerHTML = "✅ Correto!";
+                        feedbackDiv.className = "feedback correct";
+                    } else {
+                        feedbackDiv.innerHTML = `❌ Incorreto. A resposta certa era: <strong>${q.options[q.correct]}</strong>`;
+                        feedbackDiv.className = "feedback incorrect";
+                    }
+                } else {
+                    feedbackDiv.innerHTML = `⚠️ Não respondida. Correta: <strong>${q.options[q.correct]}</strong>`;
+                    feedbackDiv.className = "feedback incorrect";
+                }
+            });
+
+            const resultBox = document.getElementById('result');
+            resultBox.style.display = 'block';
+            
+            let color = score >= 7 ? '#00ff41' : (score >= 5 ? '#ffd700' : '#ff0055');
+            resultBox.style.color = color;
+            resultBox.style.borderColor = color;
+            resultBox.style.border = `2px solid ${color}`;
+            
+            resultBox.innerHTML = `Sua Nota: ${score} / 10`;
+            btn.innerText = "Prova Finalizada";
+        }
+
+        // Inicializar ao carregar
+        window.onload = renderQuiz;
+
+    </script>
+</body>
+</html>
